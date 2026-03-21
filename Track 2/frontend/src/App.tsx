@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
   MapPin,
@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ChevronUp,
   Activity,
+  TrendingUp,
 } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
 
@@ -47,6 +48,18 @@ export default function App() {
   const [storeType, setStoreType] = useState('Grocery store');
   const [location, setLocation] = useState('HSR Layout');
   const [language, setLanguage] = useState('English');
+  const [liveActions, setLiveActions] = useState<any[]>([]);
+
+  useEffect(() => {
+    const ws = new WebSocket('ws://localhost:8000/ws/coo-feed');
+    ws.onmessage = (event) => {
+      try {
+        const newAction = JSON.parse(event.data);
+        setLiveActions((prev) => [newAction, ...prev].slice(0, 4)); // Keep top 4 live actions
+      } catch(e) { console.error('WS Parse error', e) }
+    };
+    return () => ws.close();
+  }, []);
 
   const toggleCard = (id: string) => {
     setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -147,7 +160,14 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto mt-12">
+      <main className="max-w-[1440px] w-full px-4 lg:px-8 mx-auto mt-8 md:mt-12 pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* LEFT COLUMN: Main Dashboard */}
+          <div className="lg:col-span-8 xl:col-span-9 flex flex-col gap-8 order-2 lg:order-1">
+
+
+
         {/* Loading State: Agent Sequence */}
         {(loading || recommendations.length === 0) && (
           <div className="flex flex-col items-center justify-center py-24 bg-white rounded-3xl shadow-sm border border-slate-100">
@@ -282,12 +302,31 @@ export default function App() {
                       
                       <div>
                         <h3 className="text-2xl font-bold text-[#002970] pb-2 leading-tight">
-                          {rec.primary_action.recommendation_text}
+                          {rec.primary_action.recommendation_title}
                         </h3>
-                        <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 mt-2">
-                          <p className="text-slate-700 text-[15px] leading-relaxed">
-                            <strong className="text-slate-900">Trigger:</strong> {rec.primary_trigger} <br className="hidden md:block"/>
-                            <strong className="text-slate-900">Insight:</strong> {rec.primary_action.insight}
+                        {rec.primary_action.estimated_impact && (
+                          <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-md font-bold text-[15px] mb-4 shadow-sm border border-emerald-100">
+                            <TrendingUp className="w-4 h-4"/> 
+                            {rec.primary_action.estimated_impact}
+                          </div>
+                        )}
+
+                        {/* Precise Actionable Points */}
+                        <ul className="space-y-2 mb-5">
+                          {rec.primary_action.action_steps.map((step: string, i: number) => (
+                             <li key={i} className="flex items-start gap-3">
+                               <div className="mt-2 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#00baf2]"></div>
+                               <p className="text-slate-700 text-[15px] leading-snug">{step}</p>
+                             </li>
+                          ))}
+                        </ul>
+
+                        <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 mt-2 space-y-2">
+                          <p className="text-slate-700 text-[14px] leading-relaxed">
+                            <strong className="text-slate-900 uppercase text-xs tracking-wider">Trigger:</strong> <span className="text-slate-600">{rec.primary_trigger}</span>
+                          </p>
+                          <p className="text-slate-700 text-[14px] leading-relaxed">
+                            <strong className="text-slate-900 uppercase text-xs tracking-wider">Insight:</strong> <span className="text-slate-600">{rec.primary_action.insight}</span>
                           </p>
                         </div>
                       </div>
@@ -344,6 +383,57 @@ export default function App() {
             </div>
           </div>
         )}
+
+          </div> {/* End Left Column */}
+
+          {/* RIGHT COLUMN: Live Action Ticker Persistent Sidebar */}
+          <div className="lg:col-span-4 xl:col-span-3 order-1 lg:order-2 lg:sticky lg:top-8">
+            <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 min-h-[500px]">
+              <div className="flex items-center gap-3 mb-6 relative">
+                <span className="relative flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                </span>
+                <h2 className="text-[15px] font-bold text-[#002970] uppercase tracking-widest flex items-center gap-2">
+                  Live Action Feed
+                </h2>
+              </div>
+
+              {liveActions.length > 0 ? (
+                <div className="flex flex-col gap-4">
+                  {liveActions.map((action) => (
+                    <div key={action.id} className="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-[#00baf2] flex flex-col gap-3 transition-transform hover:-translate-x-1 hover:shadow-md duration-300">
+                      <div className="flex justify-between items-start">
+                        <span className="text-[10px] font-bold bg-[#e0f7fb] text-[#00baf2] px-2 py-0.5 rounded-md border border-[#b3ebfa]">
+                          {action.feature_type}
+                        </span>
+                        <span className="text-[10px] font-semibold text-slate-400 font-mono tracking-tighter">{action.timestamp}</span>
+                      </div>
+                      <h4 className="text-[#002970] font-bold text-[14px] pt-1 leading-snug">{action.insight}</h4>
+                      <p className="text-slate-600 text-[13px] leading-relaxed">{action.actionable_text}</p>
+                      {action.estimated_impact && (
+                        <div className="inline-flex items-center gap-1.5 mt-1 bg-emerald-50 text-emerald-700 px-2 py-1 rounded w-max">
+                          <TrendingUp className="w-3 h-3" />
+                          <span className="text-[11px] font-bold tracking-wide">{action.estimated_impact}</span>
+                        </div>
+                      )}
+                      <button className="mt-2 pt-3 border-t border-slate-100 text-[#00baf2] font-bold text-[11px] uppercase tracking-wide hover:text-[#002970] transition-colors flex items-center justify-center gap-1.5 w-full bg-slate-50/50 hover:bg-slate-100 rounded-lg pb-1.5">
+                        <Activity className="w-3.5 h-3.5"/> {action.button_label}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="bg-white/50 border border-slate-200 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center text-center mt-4">
+                  <Activity className="w-8 h-8 text-[#00baf2] opacity-30 animate-pulse mb-3" />
+                  <h3 className="text-[#002970] font-bold mb-1 text-sm bg-white border border-slate-100 px-3 py-1 rounded-full">Awaiting Live Signals</h3>
+                  <p className="text-[12px] text-slate-500 mt-2">The Virtual COO is monitoring your intraday business velocity via WebSockets.</p>
+                </div>
+              )}
+            </div>
+          </div> {/* End Right Column */}
+
+        </div>
       </main>
     </div>
   );
