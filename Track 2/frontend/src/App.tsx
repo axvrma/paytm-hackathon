@@ -11,6 +11,23 @@ import {
   ChevronUp,
   Activity,
 } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from 'recharts';
+
+const footfallData = [
+  { day: 'Mon', current: 120, predicted: 135 },
+  { day: 'Tue', current: 110, predicted: 125 },
+  { day: 'Wed', current: 105, predicted: 130 },
+  { day: 'Thu', current: 140, predicted: 160 },
+  { day: 'Fri', current: 180, predicted: 240 },
+  { day: 'Sat', current: 220, predicted: 310 },
+  { day: 'Sun', current: 190, predicted: 280 },
+];
+
+const revenueData = [
+  { Metric: 'Morning', 'Avg Revenue': 4000, 'AI Forecast': 4500 },
+  { Metric: 'Afternoon', 'Avg Revenue': 3000, 'AI Forecast': 3200 },
+  { Metric: 'Evening', 'Avg Revenue': 7000, 'AI Forecast': 11500 },
+];
 
 const API_URL = 'http://localhost:8000/api/diagnostics';
 
@@ -183,8 +200,60 @@ export default function App() {
 
         {/* Results */}
         {!loading && recommendations.length > 0 && (
-          <div className="space-y-6">
-            <h2 className="text-2xl font-bold mb-8 flex items-center gap-3 text-[#002970]">
+          <div className="space-y-8">
+            
+            {/* Fancy Graphs Dashboard area */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+              {/* Chart 1 */}
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h3 className="text-lg font-bold text-[#002970] mb-6 flex items-center gap-2">
+                  <LineChart className="w-5 h-5 text-[#00baf2]" />
+                  AI 7-Day Footfall Forecast
+                </h3>
+                <div className="h-[250px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={footfallData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                      <defs>
+                        <linearGradient id="colorPredicted" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#00baf2" stopOpacity={0.3}/>
+                          <stop offset="95%" stopColor="#00baf2" stopOpacity={0}/>
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                      <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
+                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
+                      <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                      <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
+                      <Area type="monotone" dataKey="predicted" name="AI Predicted" stroke="#00baf2" fillOpacity={1} fill="url(#colorPredicted)" strokeWidth={3} />
+                      <Area type="monotone" dataKey="current" name="Current Trend" stroke="#cbd5e1" fill="none" strokeWidth={2} strokeDasharray="4 4" />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              {/* Chart 2 */}
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h3 className="text-lg font-bold text-[#002970] mb-6 flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-[#00baf2]" />
+                  Revenue Optimization Shift
+                </h3>
+                <div className="h-[250px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={revenueData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                      <XAxis dataKey="Metric" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
+                      <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} />
+                      <Tooltip cursor={{ fill: '#f8fafc' }} contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                      <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }} />
+                      <Bar dataKey="Avg Revenue" fill="#94a3b8" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                      <Bar dataKey="AI Forecast" fill="#002970" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+
+            <h2 className="text-2xl font-bold mb-6 flex items-center gap-3 text-[#002970]">
               <span className="w-2.5 h-8 bg-[#00baf2] rounded-full inline-block"></span>
               AI Recommendations & Scenarios
             </h2>
