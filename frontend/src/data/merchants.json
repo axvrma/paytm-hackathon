@@ -1,0 +1,842 @@
+[
+  {
+    "id": "grocery",
+    "name": "Green Basket",
+    "category": "Grocery store",
+    "location": "HSR Layout, Bengaluru",
+    "hours": "08:00\u201321:00",
+    "unit_price": 185,
+    "unit_cost": 137,
+    "cash": 132000,
+    "fixed_costs": 21000,
+    "weekend_lift": 0.22,
+    "weather": "rain",
+    "seasonal_factor": 1.04,
+    "demand_trend": "Synthetic history includes a gradual demand increase and stronger weekends.",
+    "risks": [
+      "Supplier concentration",
+      "Demand below plan",
+      "Inventory imbalance"
+    ],
+    "transactions": [
+      {
+        "date": "2026-10-05",
+        "orders": 72,
+        "revenue": 13320
+      },
+      {
+        "date": "2026-10-06",
+        "orders": 78,
+        "revenue": 14430
+      },
+      {
+        "date": "2026-10-07",
+        "orders": 83,
+        "revenue": 15355
+      },
+      {
+        "date": "2026-10-08",
+        "orders": 75,
+        "revenue": 13875
+      },
+      {
+        "date": "2026-10-09",
+        "orders": 81,
+        "revenue": 14985
+      },
+      {
+        "date": "2026-10-10",
+        "orders": 96,
+        "revenue": 17760
+      },
+      {
+        "date": "2026-10-11",
+        "orders": 99,
+        "revenue": 18315
+      },
+      {
+        "date": "2026-10-12",
+        "orders": 75,
+        "revenue": 13875
+      },
+      {
+        "date": "2026-10-13",
+        "orders": 81,
+        "revenue": 14985
+      },
+      {
+        "date": "2026-10-14",
+        "orders": 87,
+        "revenue": 16095
+      },
+      {
+        "date": "2026-10-15",
+        "orders": 78,
+        "revenue": 14430
+      },
+      {
+        "date": "2026-10-16",
+        "orders": 84,
+        "revenue": 15540
+      },
+      {
+        "date": "2026-10-17",
+        "orders": 99,
+        "revenue": 18315
+      },
+      {
+        "date": "2026-10-18",
+        "orders": 103,
+        "revenue": 19055
+      },
+      {
+        "date": "2026-10-19",
+        "orders": 78,
+        "revenue": 14430
+      },
+      {
+        "date": "2026-10-20",
+        "orders": 84,
+        "revenue": 15540
+      },
+      {
+        "date": "2026-10-21",
+        "orders": 90,
+        "revenue": 16650
+      },
+      {
+        "date": "2026-10-22",
+        "orders": 81,
+        "revenue": 14985
+      },
+      {
+        "date": "2026-10-23",
+        "orders": 88,
+        "revenue": 16280
+      },
+      {
+        "date": "2026-10-24",
+        "orders": 103,
+        "revenue": 19055
+      },
+      {
+        "date": "2026-10-25",
+        "orders": 107,
+        "revenue": 19795
+      },
+      {
+        "date": "2026-10-26",
+        "orders": 81,
+        "revenue": 14985
+      },
+      {
+        "date": "2026-10-27",
+        "orders": 88,
+        "revenue": 16280
+      },
+      {
+        "date": "2026-10-28",
+        "orders": 93,
+        "revenue": 17205
+      },
+      {
+        "date": "2026-10-29",
+        "orders": 84,
+        "revenue": 15540
+      },
+      {
+        "date": "2026-10-30",
+        "orders": 91,
+        "revenue": 16835
+      },
+      {
+        "date": "2026-10-31",
+        "orders": 107,
+        "revenue": 19795
+      },
+      {
+        "date": "2026-11-01",
+        "orders": 111,
+        "revenue": 20535
+      }
+    ],
+    "inventory": [
+      {
+        "name": "Fresh produce",
+        "units": 106,
+        "daily_demand": 22.8,
+        "unit_cost": 82.2,
+        "expiry_days": 3
+      },
+      {
+        "name": "Staples",
+        "units": 418,
+        "daily_demand": 27.4,
+        "unit_cost": 116.45,
+        "expiry_days": null
+      },
+      {
+        "name": "Dairy",
+        "units": 494,
+        "daily_demand": 16.7,
+        "unit_cost": 150.7,
+        "expiry_days": null
+      },
+      {
+        "name": "Household",
+        "units": 570,
+        "daily_demand": 9.1,
+        "unit_cost": 184.95,
+        "expiry_days": null
+      }
+    ],
+    "suppliers": [
+      {
+        "name": "Demo Supply Co.",
+        "lead_days": 3,
+        "price_change": 4
+      },
+      {
+        "name": "Sample Wholesale",
+        "lead_days": 5,
+        "price_change": 2
+      }
+    ],
+    "categories": {
+      "Fresh produce": 0.3,
+      "Staples": 0.36,
+      "Dairy": 0.22,
+      "Household": 0.12
+    }
+  },
+  {
+    "id": "cafe",
+    "name": "Third Place Caf\u00e9",
+    "category": "Caf\u00e9",
+    "location": "Koramangala, Bengaluru",
+    "hours": "10:00\u201322:00",
+    "unit_price": 260,
+    "unit_cost": 91,
+    "cash": 94000,
+    "fixed_costs": 31000,
+    "weekend_lift": 0.38,
+    "weather": "rain",
+    "seasonal_factor": 1.08,
+    "demand_trend": "Synthetic history includes a gradual demand increase and stronger weekends.",
+    "risks": [
+      "Supplier concentration",
+      "Demand below plan",
+      "Inventory imbalance"
+    ],
+    "transactions": [
+      {
+        "date": "2026-10-05",
+        "orders": 59,
+        "revenue": 15340
+      },
+      {
+        "date": "2026-10-06",
+        "orders": 64,
+        "revenue": 16640
+      },
+      {
+        "date": "2026-10-07",
+        "orders": 68,
+        "revenue": 17680
+      },
+      {
+        "date": "2026-10-08",
+        "orders": 61,
+        "revenue": 15860
+      },
+      {
+        "date": "2026-10-09",
+        "orders": 66,
+        "revenue": 17160
+      },
+      {
+        "date": "2026-10-10",
+        "orders": 88,
+        "revenue": 22880
+      },
+      {
+        "date": "2026-10-11",
+        "orders": 91,
+        "revenue": 23660
+      },
+      {
+        "date": "2026-10-12",
+        "orders": 61,
+        "revenue": 15860
+      },
+      {
+        "date": "2026-10-13",
+        "orders": 66,
+        "revenue": 17160
+      },
+      {
+        "date": "2026-10-14",
+        "orders": 71,
+        "revenue": 18460
+      },
+      {
+        "date": "2026-10-15",
+        "orders": 64,
+        "revenue": 16640
+      },
+      {
+        "date": "2026-10-16",
+        "orders": 69,
+        "revenue": 17940
+      },
+      {
+        "date": "2026-10-17",
+        "orders": 92,
+        "revenue": 23920
+      },
+      {
+        "date": "2026-10-18",
+        "orders": 95,
+        "revenue": 24700
+      },
+      {
+        "date": "2026-10-19",
+        "orders": 64,
+        "revenue": 16640
+      },
+      {
+        "date": "2026-10-20",
+        "orders": 69,
+        "revenue": 17940
+      },
+      {
+        "date": "2026-10-21",
+        "orders": 73,
+        "revenue": 18980
+      },
+      {
+        "date": "2026-10-22",
+        "orders": 66,
+        "revenue": 17160
+      },
+      {
+        "date": "2026-10-23",
+        "orders": 71,
+        "revenue": 18460
+      },
+      {
+        "date": "2026-10-24",
+        "orders": 95,
+        "revenue": 24700
+      },
+      {
+        "date": "2026-10-25",
+        "orders": 99,
+        "revenue": 25740
+      },
+      {
+        "date": "2026-10-26",
+        "orders": 66,
+        "revenue": 17160
+      },
+      {
+        "date": "2026-10-27",
+        "orders": 72,
+        "revenue": 18720
+      },
+      {
+        "date": "2026-10-28",
+        "orders": 76,
+        "revenue": 19760
+      },
+      {
+        "date": "2026-10-29",
+        "orders": 69,
+        "revenue": 17940
+      },
+      {
+        "date": "2026-10-30",
+        "orders": 74,
+        "revenue": 19240
+      },
+      {
+        "date": "2026-10-31",
+        "orders": 99,
+        "revenue": 25740
+      },
+      {
+        "date": "2026-11-01",
+        "orders": 102,
+        "revenue": 26520
+      }
+    ],
+    "inventory": [
+      {
+        "name": "Coffee",
+        "units": 87,
+        "daily_demand": 26.0,
+        "unit_cost": 54.6,
+        "expiry_days": 3
+      },
+      {
+        "name": "Kitchen",
+        "units": 341,
+        "daily_demand": 17.4,
+        "unit_cost": 77.35,
+        "expiry_days": null
+      },
+      {
+        "name": "Bakery",
+        "units": 403,
+        "daily_demand": 12.4,
+        "unit_cost": 100.1,
+        "expiry_days": null
+      },
+      {
+        "name": "Cold drinks",
+        "units": 465,
+        "daily_demand": 6.2,
+        "unit_cost": 122.85,
+        "expiry_days": null
+      }
+    ],
+    "suppliers": [
+      {
+        "name": "Demo Supply Co.",
+        "lead_days": 3,
+        "price_change": 4
+      },
+      {
+        "name": "Sample Wholesale",
+        "lead_days": 5,
+        "price_change": 2
+      }
+    ],
+    "categories": {
+      "Coffee": 0.42,
+      "Kitchen": 0.28,
+      "Bakery": 0.2,
+      "Cold drinks": 0.1
+    }
+  },
+  {
+    "id": "apparel",
+    "name": "Thread & Form",
+    "category": "Apparel store",
+    "location": "Gurugram",
+    "hours": "10:00\u201322:00",
+    "unit_price": 1250,
+    "unit_cost": 675,
+    "cash": 280000,
+    "fixed_costs": 38000,
+    "weekend_lift": 0.42,
+    "weather": "mild",
+    "seasonal_factor": 1.12,
+    "demand_trend": "Synthetic history includes a gradual demand increase and stronger weekends.",
+    "risks": [
+      "Supplier concentration",
+      "Demand below plan",
+      "Inventory imbalance"
+    ],
+    "transactions": [
+      {
+        "date": "2026-10-05",
+        "orders": 23,
+        "revenue": 28750
+      },
+      {
+        "date": "2026-10-06",
+        "orders": 25,
+        "revenue": 31250
+      },
+      {
+        "date": "2026-10-07",
+        "orders": 26,
+        "revenue": 32500
+      },
+      {
+        "date": "2026-10-08",
+        "orders": 24,
+        "revenue": 30000
+      },
+      {
+        "date": "2026-10-09",
+        "orders": 26,
+        "revenue": 32500
+      },
+      {
+        "date": "2026-10-10",
+        "orders": 35,
+        "revenue": 43750
+      },
+      {
+        "date": "2026-10-11",
+        "orders": 36,
+        "revenue": 45000
+      },
+      {
+        "date": "2026-10-12",
+        "orders": 24,
+        "revenue": 30000
+      },
+      {
+        "date": "2026-10-13",
+        "orders": 26,
+        "revenue": 32500
+      },
+      {
+        "date": "2026-10-14",
+        "orders": 27,
+        "revenue": 33750
+      },
+      {
+        "date": "2026-10-15",
+        "orders": 25,
+        "revenue": 31250
+      },
+      {
+        "date": "2026-10-16",
+        "orders": 27,
+        "revenue": 33750
+      },
+      {
+        "date": "2026-10-17",
+        "orders": 37,
+        "revenue": 46250
+      },
+      {
+        "date": "2026-10-18",
+        "orders": 38,
+        "revenue": 47500
+      },
+      {
+        "date": "2026-10-19",
+        "orders": 25,
+        "revenue": 31250
+      },
+      {
+        "date": "2026-10-20",
+        "orders": 27,
+        "revenue": 33750
+      },
+      {
+        "date": "2026-10-21",
+        "orders": 28,
+        "revenue": 35000
+      },
+      {
+        "date": "2026-10-22",
+        "orders": 26,
+        "revenue": 32500
+      },
+      {
+        "date": "2026-10-23",
+        "orders": 28,
+        "revenue": 35000
+      },
+      {
+        "date": "2026-10-24",
+        "orders": 38,
+        "revenue": 47500
+      },
+      {
+        "date": "2026-10-25",
+        "orders": 39,
+        "revenue": 48750
+      },
+      {
+        "date": "2026-10-26",
+        "orders": 26,
+        "revenue": 32500
+      },
+      {
+        "date": "2026-10-27",
+        "orders": 28,
+        "revenue": 35000
+      },
+      {
+        "date": "2026-10-28",
+        "orders": 29,
+        "revenue": 36250
+      },
+      {
+        "date": "2026-10-29",
+        "orders": 27,
+        "revenue": 33750
+      },
+      {
+        "date": "2026-10-30",
+        "orders": 29,
+        "revenue": 36250
+      },
+      {
+        "date": "2026-10-31",
+        "orders": 39,
+        "revenue": 48750
+      },
+      {
+        "date": "2026-11-01",
+        "orders": 41,
+        "revenue": 51250
+      }
+    ],
+    "inventory": [
+      {
+        "name": "Everyday",
+        "units": 34,
+        "daily_demand": 9.6,
+        "unit_cost": 405.0,
+        "expiry_days": null
+      },
+      {
+        "name": "Occasion",
+        "units": 132,
+        "daily_demand": 7.7,
+        "unit_cost": 573.75,
+        "expiry_days": null
+      },
+      {
+        "name": "Accessories",
+        "units": 156,
+        "daily_demand": 3.8,
+        "unit_cost": 742.5,
+        "expiry_days": null
+      },
+      {
+        "name": "Essentials",
+        "units": 180,
+        "daily_demand": 2.9,
+        "unit_cost": 911.25,
+        "expiry_days": null
+      }
+    ],
+    "suppliers": [
+      {
+        "name": "Demo Supply Co.",
+        "lead_days": 3,
+        "price_change": 4
+      },
+      {
+        "name": "Sample Wholesale",
+        "lead_days": 5,
+        "price_change": 2
+      }
+    ],
+    "categories": {
+      "Everyday": 0.4,
+      "Occasion": 0.32,
+      "Accessories": 0.16,
+      "Essentials": 0.12
+    }
+  },
+  {
+    "id": "electronics",
+    "name": "Circuit House",
+    "category": "Electronics retailer",
+    "location": "Indiranagar, Bengaluru",
+    "hours": "10:00\u201322:00",
+    "unit_price": 2100,
+    "unit_cost": 1575,
+    "cash": 360000,
+    "fixed_costs": 32000,
+    "weekend_lift": 0.18,
+    "weather": "heat",
+    "seasonal_factor": 1.02,
+    "demand_trend": "Synthetic history includes a gradual demand increase and stronger weekends.",
+    "risks": [
+      "Supplier concentration",
+      "Demand below plan",
+      "Inventory imbalance"
+    ],
+    "transactions": [
+      {
+        "date": "2026-10-05",
+        "orders": 18,
+        "revenue": 37800
+      },
+      {
+        "date": "2026-10-06",
+        "orders": 19,
+        "revenue": 39900
+      },
+      {
+        "date": "2026-10-07",
+        "orders": 21,
+        "revenue": 44100
+      },
+      {
+        "date": "2026-10-08",
+        "orders": 19,
+        "revenue": 39900
+      },
+      {
+        "date": "2026-10-09",
+        "orders": 20,
+        "revenue": 42000
+      },
+      {
+        "date": "2026-10-10",
+        "orders": 23,
+        "revenue": 48300
+      },
+      {
+        "date": "2026-10-11",
+        "orders": 24,
+        "revenue": 50400
+      },
+      {
+        "date": "2026-10-12",
+        "orders": 19,
+        "revenue": 39900
+      },
+      {
+        "date": "2026-10-13",
+        "orders": 20,
+        "revenue": 42000
+      },
+      {
+        "date": "2026-10-14",
+        "orders": 22,
+        "revenue": 46200
+      },
+      {
+        "date": "2026-10-15",
+        "orders": 20,
+        "revenue": 42000
+      },
+      {
+        "date": "2026-10-16",
+        "orders": 21,
+        "revenue": 44100
+      },
+      {
+        "date": "2026-10-17",
+        "orders": 24,
+        "revenue": 50400
+      },
+      {
+        "date": "2026-10-18",
+        "orders": 25,
+        "revenue": 52500
+      },
+      {
+        "date": "2026-10-19",
+        "orders": 20,
+        "revenue": 42000
+      },
+      {
+        "date": "2026-10-20",
+        "orders": 21,
+        "revenue": 44100
+      },
+      {
+        "date": "2026-10-21",
+        "orders": 22,
+        "revenue": 46200
+      },
+      {
+        "date": "2026-10-22",
+        "orders": 20,
+        "revenue": 42000
+      },
+      {
+        "date": "2026-10-23",
+        "orders": 22,
+        "revenue": 46200
+      },
+      {
+        "date": "2026-10-24",
+        "orders": 25,
+        "revenue": 52500
+      },
+      {
+        "date": "2026-10-25",
+        "orders": 26,
+        "revenue": 54600
+      },
+      {
+        "date": "2026-10-26",
+        "orders": 20,
+        "revenue": 42000
+      },
+      {
+        "date": "2026-10-27",
+        "orders": 22,
+        "revenue": 46200
+      },
+      {
+        "date": "2026-10-28",
+        "orders": 23,
+        "revenue": 48300
+      },
+      {
+        "date": "2026-10-29",
+        "orders": 21,
+        "revenue": 44100
+      },
+      {
+        "date": "2026-10-30",
+        "orders": 23,
+        "revenue": 48300
+      },
+      {
+        "date": "2026-10-31",
+        "orders": 26,
+        "revenue": 54600
+      },
+      {
+        "date": "2026-11-01",
+        "orders": 27,
+        "revenue": 56700
+      }
+    ],
+    "inventory": [
+      {
+        "name": "Accessories",
+        "units": 27,
+        "daily_demand": 4.8,
+        "unit_cost": 945.0,
+        "expiry_days": null
+      },
+      {
+        "name": "Audio",
+        "units": 104,
+        "daily_demand": 5.3,
+        "unit_cost": 1338.75,
+        "expiry_days": null
+      },
+      {
+        "name": "Devices",
+        "units": 124,
+        "daily_demand": 6.1,
+        "unit_cost": 1732.5,
+        "expiry_days": null
+      },
+      {
+        "name": "Peripherals",
+        "units": 142,
+        "daily_demand": 2.9,
+        "unit_cost": 2126.25,
+        "expiry_days": null
+      }
+    ],
+    "suppliers": [
+      {
+        "name": "Demo Supply Co.",
+        "lead_days": 3,
+        "price_change": 4
+      },
+      {
+        "name": "Sample Wholesale",
+        "lead_days": 5,
+        "price_change": 2
+      }
+    ],
+    "categories": {
+      "Accessories": 0.25,
+      "Audio": 0.28,
+      "Devices": 0.32,
+      "Peripherals": 0.15
+    }
+  }
+]

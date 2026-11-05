@@ -55,3 +55,11 @@ MANIFEST
 .env
 .env.*
 !.env.example
+
+.venv/
+.data/
+.pytest_cache/
+.ruff_cache/
+frontend/playwright-report/
+frontend/test-results/
+coverage/

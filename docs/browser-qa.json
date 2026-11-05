@@ -1,0 +1,89 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "route": "/",
+      "theme": "dark",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/story",
+      "theme": "dark",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app",
+      "theme": "dark",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/intelligence",
+      "theme": "dark",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/decisions",
+      "theme": "dark",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/actions",
+      "theme": "dark",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/reports",
+      "theme": "dark",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "theme": "light",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/story",
+      "theme": "light",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app",
+      "theme": "light",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/intelligence",
+      "theme": "light",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/decisions",
+      "theme": "light",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/actions",
+      "theme": "light",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "route": "/app/reports",
+      "theme": "light",
+      "overflow": false,
+      "violations": []
+    }
+  ]
+}

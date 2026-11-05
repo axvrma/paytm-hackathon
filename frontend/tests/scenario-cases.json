@@ -1,0 +1,6 @@
+[
+ {"name":"discount requires volume, and stock ties up cash","input":{"volume":100,"price":100,"unit_cost":60,"inventory":150,"discount":10,"demand_change":20,"staffing":500,"marketing":100},"expected":{"units":120,"revenue":10800,"gross_profit":3600,"margin":33.33,"cash_requirement":9600,"inventory_exposure":1800,"break_even":20,"operating_profit":3000}},
+ {"name":"inventory caps sales despite higher demand","input":{"volume":100,"price":100,"unit_cost":60,"inventory":50,"discount":0,"demand_change":100,"staffing":500,"marketing":100},"expected":{"units":50,"revenue":5000,"gross_profit":2000,"margin":40,"cash_requirement":3600,"inventory_exposure":0,"break_even":15,"operating_profit":1400}},
+ {"name":"no contribution means no break-even","input":{"volume":100,"price":100,"unit_cost":100,"inventory":100,"discount":0,"demand_change":0,"staffing":500,"marketing":0},"expected":{"units":100,"revenue":10000,"gross_profit":0,"margin":0,"cash_requirement":10500,"inventory_exposure":0,"break_even":null,"operating_profit":-500}},
+ {"name":"zero demand retains inventory exposure","input":{"volume":100,"price":100,"unit_cost":60,"inventory":150,"discount":0,"demand_change":-100,"staffing":500,"marketing":100},"expected":{"units":0,"revenue":0,"gross_profit":0,"margin":0,"cash_requirement":9600,"inventory_exposure":9000,"break_even":15,"operating_profit":-600}}
+]
