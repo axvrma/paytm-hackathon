@@ -148,8 +148,16 @@ SQLite budgets work across processes sharing the same local database. A multi-ho
 
 Authorized weather-provider integrations; merchant-controlled imports with consent and validation; currency-safe minor-unit accounting; richer demand calibration; authenticated multi-tenant persistence if needed; provider eval datasets and load testing. These are future work, not implied capabilities.
 
-## Creator and licensing
+## Creator
 
 [Abhishek Verma](https://axvrma.com) · [GitHub repository](https://github.com/axvrma/paytm-hackathon).
 
-No project license has been selected by the owner; no new project license is imposed. Bundled fonts retain their own [SIL Open Font Licenses](frontend/public/fonts). The [original README](docs/ORIGINAL_PROTOTYPE.md) is retained as historical prototype documentation and is not the current setup guide.
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). Copyright 2026 [Abhishek Verma](https://axvrma.com).
+
+You are welcome to use, change and share this code. If you redistribute it or something built from it, keep the license and the attribution in [NOTICE](NOTICE), and state what you changed. Suggested credit:
+
+> Based on [Business Shield](https://github.com/axvrma/paytm-hackathon) by [Abhishek Verma](https://axvrma.com)
+
+Bundled fonts keep their own [SIL Open Font Licenses](frontend/public/fonts). Paytm names and marks belong to their owner; the license grants no rights to them. The [original README](docs/ORIGINAL_PROTOTYPE.md) is retained as historical prototype documentation and is not the current setup guide.
