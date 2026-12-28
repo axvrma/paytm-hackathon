@@ -1,3 +1,5 @@
+import { startLandingAnalytics } from "../landingAnalytics";
+import { useEffect } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -141,6 +143,9 @@ function ProductPreview() {
   );
 }
 export default function Landing() {
+  useEffect(() => {
+    if (import.meta.env.PROD) return startLandingAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID);
+  }, []);
   return (
     <div className="public-page">
       <PublicHeader />
